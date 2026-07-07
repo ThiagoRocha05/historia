@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVALIAÇÃO DE HISTÓRIA - FAMÍLIAS</title>
+<style>
+    * { box-sizing: border-box; box-shadow: none; }
+    :root{
+        --ink:#111111;
+        --line:#111111;
+        --paper:#ffffff;
+        --soft:#f7f7f7;
+        --right:#e7f4e8;
+        --wrong:#fde9e7;
+        --right-ink:#176b35;
+        --wrong-ink:#a2201a;
+    }
+    html { scroll-behavior: smooth; }
+    body{
+        margin:0;
+        padding:28px 12px;
+        background:#f1f3f4;
+        color:var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+        line-height:1.55;
+        letter-spacing:.25px;
+    }
+    .exam-container{
+        max-width:900px;
+        margin:0 auto;
+        background:var(--paper);
+        border:2px solid var(--line);
+        padding:38px 36px 44px;
+    }
+    .institution-header{
+        text-align:center;
+        font-weight:800;
+        font-size:20pt;
+        text-transform:uppercase;
+        letter-spacing:1px;
+        margin-bottom:6px;
+    }
+    .exam-meta-title{
+        text-align:center;
+        font-weight:800;
+        font-size:14pt;
+        text-transform:uppercase;
+        border-bottom:3px double var(--line);
+        padding-bottom:13px;
+        margin-bottom:24px;
+    }
+    .student-info-table{
+        width:100%;
+        border-collapse:collapse;
+        margin-bottom:22px;
+    }
+    .student-info-table td{
+        border:1px solid var(--line);
+        padding:10px 12px;
+        font-size:12.5pt;
+        text-transform:uppercase;
+        vertical-align:middle;
+    }
+    .system-widgets{
+        border:1px dashed var(--line);
+        padding:11px 14px;
+        margin-bottom:24px;
+        display:flex;
+        justify-content:space-between;
+        gap:12px;
+        font-size:11.5pt;
+        text-transform:uppercase;
+        background:#fbfbfb;
+    }
+    .instructions-block{
+        border-left:5px solid var(--line);
+        padding:10px 14px;
+        margin-bottom:28px;
+        font-size:12pt;
+        text-transform:uppercase;
+        background:#fafafa;
+    }
+    .revision-box{
+        border:2px solid var(--line);
+        padding:16px 18px;
+        margin:0 0 30px;
+        text-transform:uppercase;
+        background:#fff;
+    }
+    .revision-box h2{
+        margin:0 0 10px;
+        font-size:15pt;
+        text-align:center;
+        text-transform:uppercase;
+    }
+    .revision-grid{
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px 20px;
+        font-size:12pt;
+    }
+    .revision-item{
+        border-bottom:1px dotted #999;
+        padding:6px 0;
+    }
+    .question-wrapper{
+        margin-bottom:38px;
+        padding-bottom:24px;
+        border-bottom:1px dotted #bdbdbd;
+        page-break-inside:avoid;
+    }
+    .question-heading{
+        font-size:13.5pt;
+        font-weight:800;
+        margin-bottom:14px;
+        text-transform:uppercase;
+        text-align:justify;
+    }
+    .small-note{
+        font-size:11pt;
+        text-transform:uppercase;
+        margin:8px 0 0;
+    }
+    .graphic-resource{
+        display:block;
+        width:100%;
+        max-width:560px;
+        margin:14px 0 18px;
+        border:1px solid var(--line);
+        background:#fff;
+        overflow:hidden;
+    }
+    .graphic-center{ margin-left:auto; margin-right:auto; }
+    .alternatives-container{ margin-left:4px; }
+    .alternative-row{
+        display:flex;
+        align-items:flex-start;
+        gap:10px;
+        font-size:12.5pt;
+        text-transform:uppercase;
+        padding:8px 10px;
+        margin-bottom:7px;
+        border:1px solid transparent;
+        border-radius:3px;
+        cursor:pointer;
+    }
+    .alternative-row:hover{ background:#f6f6f6; }
+    .alternative-row input{ margin-top:4px; transform:scale(1.12); cursor:pointer; }
+    .text-input-container{
+        margin-top:13px;
+        font-size:12.5pt;
+        text-transform:uppercase;
+    }
+    .exam-text-input{
+        border:0;
+        border-bottom:1.5px solid var(--line);
+        font-family:Arial, Helvetica, sans-serif;
+        font-size:13.5pt;
+        width:300px;
+        padding:4px 8px;
+        outline:none;
+        text-transform:uppercase;
+        background:transparent;
+    }
+    .exam-text-input:focus{ border-bottom:2.5px solid var(--line); }
+    .short-input{ width:170px; }
+    .long-input{ width:520px; max-width:100%; }
+    .match-grid{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:16px;
+        margin-top:12px;
+    }
+    .match-card{
+        border:1px solid var(--line);
+        padding:12px;
+        min-height:72px;
+        text-transform:uppercase;
+        font-size:12pt;
+        background:#fff;
+    }
+    .match-select{
+        display:block;
+        width:100%;
+        margin-top:8px;
+        padding:8px;
+        font-size:12pt;
+        text-transform:uppercase;
+        border:1px solid var(--line);
+        background:#fff;
+    }
+    .dashboard-result{
+        display:none;
+        border:3px solid var(--line);
+        padding:24px;
+        margin-bottom:28px;
+        background:#fafafa;
+        text-transform:uppercase;
+    }
+    .dashboard-title{
+        font-size:16pt;
+        font-weight:800;
+        text-align:center;
+        margin-bottom:10px;
+    }
+    .metric-line{ text-align:center; font-size:13pt; margin:6px 0; }
+    .metric-highlight{ font-weight:800; font-size:15pt; }
+    .control-panel{
+        text-align:center;
+        margin-top:34px;
+        padding-top:24px;
+        border-top:2px solid var(--line);
+    }
+    .btn-engine{
+        background:#fff;
+        color:#000;
+        border:2px solid var(--line);
+        padding:12px 30px;
+        font-size:12.5pt;
+        font-family:Arial, Helvetica, sans-serif;
+        font-weight:800;
+        text-transform:uppercase;
+        cursor:pointer;
+        margin:8px;
+    }
+    .btn-engine:hover{ background:#000; color:#fff; }
+    #btn-reset{ display:none; color:#555; border-color:#777; }
+    #btn-reset:hover{ background:#777; color:#fff; }
+    .state-correct{ background:var(--right)!important; border:1px solid var(--right-ink)!important; color:var(--right-ink); font-weight:800; }
+    .state-wrong{ background:var(--wrong)!important; border:1px solid var(--wrong-ink)!important; color:var(--wrong-ink); }
+    .input-correct{ background:var(--right)!important; border-bottom:2px solid var(--right-ink)!important; color:var(--right-ink); font-weight:800; }
+    .input-wrong{ background:var(--wrong)!important; border-bottom:2px solid var(--wrong-ink)!important; color:var(--wrong-ink); }
+    .feedback-text{ display:inline-block; margin-left:10px; font-weight:800; font-size:11pt; text-transform:uppercase; }
+    .written-lines{ margin-top:8px; }
+    .line-answer{ height:34px; border-bottom:1px solid #000; margin:8px 0; }
+    .print-only{ display:none; }
+    @media (max-width:700px){
+        body{ padding:12px 6px; }
+        .exam-container{ padding:22px 16px; }
+        .institution-header{ font-size:16pt; }
+        .exam-meta-title{ font-size:12pt; }
+        .student-info-table td{ display:block; width:100%!important; border-bottom:0; }
+        .student-info-table tr:last-child td:last-child{ border-bottom:1px solid #000; }
+        .system-widgets{ flex-direction:column; }
+        .revision-grid,.match-grid{ grid-template-columns:1fr; }
+    }
+    @media print{
+        body{ background:#fff; padding:0; }
+        .exam-container{ border:none; padding:0; max-width:none; }
+        .system-widgets,.control-panel,.dashboard-result{ display:none!important; }
+        .question-wrapper{ break-inside:avoid; }
+        .alternative-row{ padding:4px 0; }
+        .alternative-row:hover{ background:transparent; }
+        .exam-text-input{ border-bottom:1px solid #000!important; background:transparent!important; }
+        .print-only{ display:block; }
+    }
+</style>
+</head>
+<body>
+<div class="exam-container">
+    <div class="institution-header">AVALIAÇÃO DE HISTÓRIA</div>
+    <div class="exam-meta-title">MÓDULOS 5 E 7: VÍNCULOS FAMILIARES E HISTÓRIAS DA FAMÍLIA</div>
+
+    <table class="student-info-table">
+        <tr>
+            <td colspan="2"><strong>ESTUDANTE:</strong> HELENA / VALENTINA</td>
+            <td style="width:30%;"><strong>DATA:</strong> <span id="current-date">____/____/2026</span></td>
+        </tr>
+        <tr>
+            <td style="width:45%;"><strong>SÉRIE:</strong> 1º ANO DO ENSINO FUNDAMENTAL</td>
+            <td style="width:30%;"><strong>BIMESTRE:</strong> 2º BIMESTRE</td>
+            <td><strong>NOTA:</strong> <span id="grade-slot">_________</span></td>
+        </tr>
+    </table>
+
+    <div class="system-widgets">
+        <div><strong>ESTADO DA PROVA:</strong> <span id="status-text">EM ANDAMENTO</span></div>
+        <div><strong>TEMPO DE TREINO:</strong> <span id="timer-text">00:00</span></div>
+    </div>
+
+    <div class="instructions-block">
+        <strong>INSTRUÇÕES:</strong> LEIA COM CALMA. MARQUE UM X NA ALTERNATIVA CORRETA. NAS QUESTÕES DE ESCREVER, USE LETRA BASTÃO E COMPLETE A PALAVRA OU A FRASE.
+    </div>
+
+    <section class="revision-box">
+        <h2>LEMBRETES PARA ANTES DA PROVA</h2>
+        <div class="revision-grid">
+            <div class="revision-item">FAMÍLIA É O GRUPO DE PESSOAS QUE CUIDA, AMA, AJUDA E CONVIVE DE ALGUMA FORMA.</div>
+            <div class="revision-item">NEM TODAS AS FAMÍLIAS SÃO IGUAIS. ELAS PODEM SER PEQUENAS, GRANDES OU TER DUAS CASAS.</div>
+            <div class="revision-item">PARENTES SÃO PESSOAS DA FAMÍLIA, COMO AVÓS, TIOS, TIAS, PRIMOS E PRIMAS.</div>
+            <div class="revision-item">BISAVÓS SÃO OS PAIS DOS AVÓS. BISNETOS SÃO OS NETOS DOS FILHOS.</div>
+            <div class="revision-item">FAMÍLIAS ANTIGAS COSTUMAVAM TER MAIS FILHOS E OUTRAS FORMAS DE DIVIDIR TAREFAS.</div>
+            <div class="revision-item">FOTOGRAFIAS, PINTURAS, OBJETOS E HISTÓRIAS AJUDAM A CONHECER O PASSADO DA FAMÍLIA.</div>
+        </div>
+    </section>
+
+    <div id="dashboard-result" class="dashboard-result">
+        <div class="dashboard-title">RESULTADO DA AVALIAÇÃO</div>
+        <div class="metric-line">TOTAL DE ACERTOS: <span id="metric-score" class="metric-highlight">0</span> DE <span id="metric-total" class="metric-highlight">0</span></div>
+        <div class="metric-line">NOTA FINAL: <span id="metric-grade" class="metric-highlight">0.0</span> / 10.0</div>
+        <div class="metric-line" id="metric-feedback"></div>
+    </div>
+
+    <form id="form-exam-engine">
+
+        <div class="question-wrapper" data-qid="q1" data-qtype="radio">
+            <div class="question-heading">1. OBSERVE A IMAGEM. O MENINO GOSTA DE PASSEAR COM O AVÔ. ESSA RELAÇÃO MOSTRA:</div>
+            <div class="graphic-resource graphic-center">
+                <svg viewBox="0 0 560 250" width="100%" height="250" xmlns="http://www.w3.org/2000/svg" aria-label="Avô e criança caminhando no parque">
+                    <rect width="560" height="250" fill="#ffffff"/>
+                    <rect y="185" width="560" height="65" fill="#e9f6e8"/>
+                    <path d="M0 190 C90 160 160 205 250 175 C360 140 430 190 560 165 L560 250 L0 250Z" fill="#d8efd1"/>
+                    <circle cx="475" cy="55" r="28" fill="#f7d774" stroke="#111"/>
+                    <rect x="95" y="112" width="22" height="73" rx="8" fill="#111"/>
+                    <circle cx="106" cy="85" r="28" fill="#f0c7a0" stroke="#111" stroke-width="2"/>
+                    <path d="M78 80 Q106 40 135 80 Q120 60 106 62 Q92 60 78 80Z" fill="#777" stroke="#111"/>
+                    <circle cx="96" cy="84" r="3" fill="#111"/><circle cx="116" cy="84" r="3" fill="#111"/>
+                    <path d="M95 100 Q106 110 118 100" stroke="#111" stroke-width="2" fill="none"/>
+                    <rect x="75" y="120" width="63" height="70" rx="12" fill="#91b3d8" stroke="#111" stroke-width="2"/>
+                    <line x1="86" y1="188" x2="74" y2="225" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+                    <line x1="126" y1="188" x2="139" y2="225" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+                    <line x1="137" y1="145" x2="178" y2="152" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="230" cy="105" r="21" fill="#d69a6b" stroke="#111" stroke-width="2"/>
+                    <path d="M210 100 Q230 70 252 99" fill="#50331e" stroke="#111"/>
+                    <circle cx="222" cy="105" r="3" fill="#111"/><circle cx="238" cy="105" r="3" fill="#111"/>
+                    <path d="M220 117 Q230 124 241 117" stroke="#111" stroke-width="2" fill="none"/>
+                    <rect x="208" y="126" width="47" height="55" rx="11" fill="#f2b84b" stroke="#111" stroke-width="2"/>
+                    <line x1="209" y1="145" x2="180" y2="153" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="220" y1="181" x2="211" y2="218" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="244" y1="181" x2="256" y2="218" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+                    <text x="300" y="125" font-family="Arial" font-size="24" font-weight="800" fill="#111">AVÔ E NETO</text>
+                    <text x="300" y="158" font-family="Arial" font-size="18" fill="#111">PASSEIO, CUIDADO E CONVIVÊNCIA</text>
+                </svg>
+            </div>
+            <div class="alternatives-container">
+                <label class="alternative-row"><input type="radio" name="q1" value="A"> UM VÍNCULO FAMILIAR.</label>
+                <label class="alternative-row"><input type="radio" name="q1" value="B"> UMA PESSOA DESCONHECIDA.</label>
+                <label class="alternative-row"><input type="radio" name="q1" value="C"> UM BRINQUEDO QUEBRADO.</label>
+            </div>
+        </div>
+
+        <div class="question-wrapper" data-qid="q2" data-qtype="radio">
+            <div class="question-heading">2. MARQUE A FRASE CORRETA SOBRE AS FAMÍLIAS.</div>
+            <div class="alternatives-container">
+                <label class="alternative-row"><input type="radio" name="q2" value="A"> TODAS AS FAMÍLIAS SÃO FORMADAS DO MESMO JEITO.</label>
+                <label class="alternative-row"><input type="radio" name="q2" value="B"> EXISTEM MUITOS TIPOS DIFERENTES DE FAMÍLIA.</label>
+                <label class="alternative-row"><input type="radio" name="q2" value="C"> SÓ É FAMÍLIA QUEM MORA NA MESMA CASA.</label>
+            </div>
+        </div>
+
+        <div class="question-wrapper" data-qid="q3" data-qtype="radio">
+            <div class="question-heading">3. O QUE TODAS AS FAMÍLIAS DEVEM TER PARA CONVIVER BEM?</div>
+            <div class="graphic-resource graphic-center">
+                <svg viewBox="0 0 560 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg" aria-label="Casas com sentimentos">
+                    <rect width="560" height="210" fill="#fff"/>
+                    <g font-family="Arial" font-weight="800" font-size="18" text-anchor="middle" fill="#111" stroke="#111" stroke-width="1">
+                        <g transform="translate(70 45)"><path d="M0 45 L45 10 L90 45 V105 H0Z" fill="#fff"/><rect x="30" y="65" width="30" height="40" fill="#fff"/><text x="45" y="135" stroke="none">AMOR</text></g>
+                        <g transform="translate(235 45)"><path d="M0 45 L45 10 L90 45 V105 H0Z" fill="#fff"/><rect x="30" y="65" width="30" height="40" fill="#fff"/><text x="45" y="135" stroke="none">RESPEITO</text></g>
+                        <g transform="translate(400 45)"><path d="M0 45 L45 10 L90 45 V105 H0Z" fill="#fff"/><rect x="30" y="65" width="30" height="40" fill="#fff"/><text x="45" y="135" stroke="none">CARINHO</text></g>
+                    </g>
+                </svg>
+            </div>
+            <div class="alternatives-container">
+                <label class="alternative-row"><input type="radio" name="q3" value="A"> AMOR, CARINHO E RESPEITO.</label>
+                <label class="alternative-row"><input type="radio" name="q3" value="B"> RAIVA, EGOÍSMO E TRISTEZA.</label>
+                <label class="alternative-row"><input type="radio" name="q3" value="C"> BRIGA, GRITO E FALTA DE CUIDADO.</label>
+            </div>
+        </div>
+
+        <div class="question-wrapper" data-qid="q4" data-qtype="radio">
+            <div class="question-heading">4. OS IRMÃOS DA NOSSA MÃE OU DO NOSSO PAI SÃO NOSSOS:</div>
+            <div class="alternatives-container">
+                <label class="alternative-row"><input type="radio" name="q4" value="A"> TIOS E TIAS.</label>
+                <label class="alternative-row"><input type="radio" name="q4" value="B"> BISNETOS.</label>
+                <label class="alternative-row"><input type="radio" name="q4" value="C"> COLEGAS.</label>
+            </div>
+        </div>
+
+        <div class="question-wrapper" data-qid="q5" data-qtype="radio">
+            <div class="question-heading">5. OS FILHOS DOS NOSSOS TIOS SÃO NOSSOS:</div>
+            <div class="alternatives-container">
+                <label class="alternative-row"><input type="radio" name="q5" value="A"> PRIMOS E PRIMAS.</label>
+                <label class="alternative-row"><input type="radio" name="q5" value="B"> AVÓS E AVÔS.</label>
+                <label class="alternative-row"><input type="radio" name="q5" value="C"> PROFESSORES.</label>
+            </div>
+        </div>
+
+        <div class="question-wrapper" data-qid="q6" data-qtype="radio">
+            <div class="question-heading">6. OS PAIS DOS NOSSOS AVÓS SÃO CHAMADOS DE:</div>
+            <div class="graphic-resource graphic-center">
+                <svg viewBox="0 0 560 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" aria-label="Árvore de quatro gerações">
+                    <rect width="560" height="230" fill="#fff"/>
+                    <line x1="280" y1="52" x2="280" y2="93" stroke="#111" stroke-width="3"/>
+                    <line x1="280" y1="132" x2="280" y2="173" stroke="#111" stroke-width="3"/>
+                    <g font-family="Arial" font-size="18" font-weight="800" text-anchor="middle">
+                        <rect x="190" y="18" width="180" height="38" fill="#fff" stroke="#111" stroke-width="2"/><text x="280" y="43">BISAVÓS</text>
+                        <rect x="205" y="94" width="150" height="38" fill="#fff" stroke="#111" stroke-width="2"/><text x="280" y="119">AVÓS</text>
+                        <rect x="210" y="174" width="140" height="38" fill="#fff" stroke="#111" stroke-width="2"/><text x="280" y="199">NETOS</text>
+                    </g>
+                </svg>
+            </div>
+            <div class="alternatives-container">
+                <label class="alternative-row"><input type="radio" name="q6" value="A"> BISAVÓS.</label>
+                <label class="alternative-row"><input type="radio" name="q6" value="B"> PRIMOS.</label>
+                <label class="alternative-row"><input type="radio" name="q6" value="C"> TIOS.</label>
+            </div>
+        </div>
+
+        <div class="question-wrapper" data-qid="q7" data-qtype="radio">
+            <div class="question-heading">7. UMA FAMÍLIA ANTIGA COSTUMAVA SER, MUITAS VEZES:</div>
+            <div class="graphic-resource graphic-center">
+                <svg viewBox="0 0 560 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" aria-label="Família antiga grande">
+                    <rect width="560" height="230" fill="#fff"/>
+                    <rect x="40" y="155" width="480" height="35" fill="#eee" stroke="#111"/>
+                    <g stroke="#111" stroke-width="2" fill="#fff">
+                        <circle cx="120" cy="76" r="23"/><rect x="95" y="100" width="50" height="72"/>
+                        <circle cx="190" cy="80" r="22"/><rect x="168" y="104" width="44" height="68"/>
+                        <circle cx="260" cy="96" r="17"/><rect x="244" y="116" width="32" height="56"/>
+                        <circle cx="315" cy="96" r="17"/><rect x="299" y="116" width="32" height="56"/>
+                        <circle cx="370" cy="96" r="17"/><rect x="354" y="116" width="32" height="56"/>
+                        <circle cx="425" cy="96" r="17"/><rect x="409" y="116" width="32" height="56"/>
+                    </g>
+                    <text x="280" y="212" font-family="Arial" font-size="18" font-weight="800" text-anchor="middle">FAMÍLIA COM MUITOS FILHOS</text>
+                </svg>
+            </div>
+            <div class="alternatives-container">
+                <label class="alternative-row"><input type="radio" name="q7" value="A"> MAIOR, COM MAIS FILHOS.</label>
+                <label class="alternative-row"><input type="radio" name="q7" value="B"> FORMADA APENAS POR UMA PESSOA.</label>
+                <label class="alternative-row"><input type="radio" name="q7" value="C"> SEM NENHUM PARENTE.</label>
+            </div>
+        </div>
+
+        <div class="question-wrapper" data-qid="q8" data-qtype="radio">
+            <div class="question-heading">8. NAS FAMÍLIAS DO PASSADO, ERA COMUM QUE OS HOMENS:</div>
+            <div class="alternatives-container">
+                <label class="alternative-row"><input type="radio" name="q8" value="A"> TRABALHASSEM FORA DE CASA PARA SUSTENTAR A FAMÍLIA.</label>
+                <label class="alternative-row"><input type="radio" name="q8" value="B"> NUNCA TRABALHASSEM.</label>
+                <label class="alternative-row"><input type="radio" name="q8" value="C"> FICASSEM SEMPRE BRINCANDO.</label>
+            </div>
+        </div>
+
+        <div class="question-wrapper" data-qid="q9" data-qtype="radio">
+            <div class="question-heading">9. NAS FAMÍLIAS DO PASSADO, ERA COMUM QUE AS MULHERES:</div>
+            <div class="alternatives-container">
+                <label class="alternative-row"><input type="radio" name="q9" value="A"> CUIDASSEM DA CASA, DA COMIDA E DOS FILHOS.</label>
+                <label class="alternative-row"><input type="radio" name="q9" value="B"> NÃO FIZESSEM NADA.</label>
+                <label class="alternative-row"><input type="radio" name="q9" value="C"> MORASSEM SOZINHAS NA FLORESTA.</label>
+            </div>
+        </div>
+
+        <div class="question-wrapper" data-qid="q10" data-qtype="radio">
+            <div class="question-heading">10. HOJE EM DIA, NAS FAMÍLIAS ATUAIS, AS TAREFAS DE CASA DEVEM SER:</div>
+            <div class="graphic-resource graphic-center">
+                <svg viewBox="0 0 560 240" width="100%" height="240" xmlns="http://www.w3.org/2000/svg" aria-label="Família atual dividindo tarefas">
+                    <rect width="560" height="240" fill="#fff"/>
+                    <rect x="60" y="70" width="150" height="95" fill="#fff" stroke="#111" stroke-width="2"/>
+                    <circle cx="115" cy="50" r="20" fill="#fff" stroke="#111" stroke-width="2"/>
+                    <path d="M92 103 L75 140" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M136 103 L180 140" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+                    <rect x="95" y="70" width="40" height="72" fill="#fff" stroke="#111" stroke-width="2"/>
+                    <line x1="180" y1="140" x2="215" y2="190" stroke="#111" stroke-width="4"/>
+                    <line x1="205" y1="185" x2="230" y2="178" stroke="#111" stroke-width="4"/>
+                    <circle cx="360" cy="60" r="19" fill="#fff" stroke="#111" stroke-width="2"/>
+                    <rect x="333" y="82" width="54" height="70" fill="#fff" stroke="#111" stroke-width="2"/>
+                    <path d="M332 95 L292 118" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M388 96 L425 120" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+                    <rect x="280" y="118" width="70" height="40" fill="#fff" stroke="#111" stroke-width="2"/>
+                    <circle cx="455" cy="98" r="15" fill="#fff" stroke="#111" stroke-width="2"/>
+                    <rect x="438" y="115" width="34" height="50" fill="#fff" stroke="#111" stroke-width="2"/>
+                    <line x1="430" y1="130" x2="402" y2="150" stroke="#111" stroke-width="4"/>
+                    <text x="280" y="220" font-family="Arial" font-size="18" font-weight="800" text-anchor="middle">TODOS PODEM AJUDAR</text>
+                </svg>
+            </div>
+            <div class="alternatives-container">
+                <label class="alternative-row"><input type="radio" name="q10" value="A"> DIVIDIDAS ENTRE AS PESSOAS DA FAMÍLIA.</label>
+                <label class="alternative-row"><input type="radio" name="q10" value="B"> FEITAS APENAS PELAS CRIANÇAS PEQUENAS.</label>
+                <label class="alternative-row"><input type="radio" name="q10" value="C"> IGNORADAS POR TODOS.</label>
+            </div>
+        </div>
+
+        <div class="question-wrapper" data-qid="q11" data-qtype="radio">
+            <div class="question-heading">11. ANTIGAMENTE, MUITAS FAMÍLIAS OUVIAM NOTÍCIAS E NOVELAS NO:</div>
+            <div class="graphic-resource graphic-center">
+                <svg viewBox="0 0 560 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg" aria-label="Rádio antigo">
+                    <rect width="560" height="210" fill="#fff"/>
+                    <rect x="160" y="65" width="240" height="95" rx="10" fill="#fff" stroke="#111" stroke-width="3"/>
+                    <rect x="185" y="90" width="90" height="45" fill="#fff" stroke="#111" stroke-width="2"/>
+                    <circle cx="335" cy="112" r="28" fill="#fff" stroke="#111" stroke-width="3"/>
+                    <circle cx="335" cy="112" r="8" fill="#111"/>
+                    <line x1="205" y1="65" x2="155" y2="25" stroke="#111" stroke-width="3"/>
+                    <line x1="260" y1="78" x2="360" y2="78" stroke="#111" stroke-width="2"/>
+                    <text x="280" y="190" font-family="Arial" font-size="22" font-weight="800" text-anchor="middle">RÁDIO</text>
+                </svg>
+            </div>
+            <div class="alternatives-container">
+                <label class="alternative-row"><input type="radio" name="q11" value="A"> RÁDIO.</label>
+                <label class="alternative-row"><input type="radio" name="q11" value="B"> COMPUTADOR MODERNO.</label>
+                <label class="alternative-row"><input type="radio" name="q11" value="C"> CELULAR COM INTERNET.</label>
+            </div>
+        </div>
+
+        <div class="question-wrapper" data-qid="q12" data-qtype="radio">
+            <div class="question-heading">12. QUAL OBJETO AJUDA AS FAMÍLIAS ATUAIS A LAVAR ROUPAS DE FORMA MAIS FÁCIL E RÁPIDA?</div>
+            <div class="graphic-resource graphic-center">
+                <svg viewBox="0 0 560 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" aria-label="Eletrodomésticos">
+                    <rect width="560" height="230" fill="#fff"/>
+                    <g stroke="#111" stroke-width="2" fill="#fff" font-family="Arial" font-size="14" font-weight="800" text-anchor="middle">
+                        <rect x="45" y="55" width="90" height="110"/><line x1="45" y1="85" x2="135" y2="85"/><text x="90" y="190">GELADEIRA</text>
+                        <rect x="230" y="60" width="100" height="100"/><circle cx="280" cy="115" r="30"/><rect x="250" y="72" width="60" height="13"/><text x="280" y="190">MÁQUINA DE LAVAR</text>
+                        <path d="M435 70 L490 70 L500 160 L425 160Z"/><circle cx="462" cy="108" r="18"/><text x="462" y="190">LIQUIDIFICADOR</text>
+                    </g>
+                </svg>
+            </div>
+            <div class="alternatives-container">
+                <label class="alternative-row"><input type="radio" name="q12" value="A"> GELADEIRA.</label>
+                <label class="alternative-row"><input type="radio" name="q12" value="B"> MÁQUINA DE LAVAR ROUPAS.</label>
+                <label class="alternative-row"><input type="radio" name="q12" value="C"> LIQUIDIFICADOR.</label>
+            </div>
+        </div>
+
+        <div class="question-wrapper" data-qid="q13" data-qtype="radio">
+            <div class="question-heading">13. UMA FOTOGRAFIA ANTIGA DE FAMÍLIA SERVE PARA:</div>
+            <div class="graphic-resource graphic-center">
+                <svg viewBox="0 0 560 240" width="100%" height="240" xmlns="http://www.w3.org/2000/svg" aria-label="Foto antiga de família">
+                    <rect width="560" height="240" fill="#fff"/>
+                    <rect x="75" y="35" width="410" height="160" fill="#f7f7f7" stroke="#111" stroke-width="3"/>
+                    <rect x="95" y="55" width="370" height="120" fill="#fff" stroke="#111" stroke-width="1"/>
+                    <g stroke="#111" stroke-width="2" fill="#fff">
+                        <circle cx="180" cy="88" r="18"/><rect x="160" y="108" width="40" height="55"/>
+                        <circle cx="245" cy="80" r="20"/><rect x="222" y="103" width="46" height="60"/>
+                        <circle cx="315" cy="80" r="20"/><rect x="292" y="103" width="46" height="60"/>
+                        <circle cx="380" cy="92" r="18"/><rect x="360" y="112" width="40" height="51"/>
+                    </g>
+                    <text x="280" y="220" font-family="Arial" font-size="19" font-weight="800" text-anchor="middle">REGISTRO DO PASSADO</text>
+                </svg>
+            </div>
+            <div class="alternatives-container">
+                <label class="alternative-row"><input type="radio" name="q13" value="A"> CONHECER A HISTÓRIA E O PASSADO DA FAMÍLIA.</label>
+                <label class="alternative-row"><input type="radio" name="q13" value="B"> APAGAR A MEMÓRIA DA FAMÍLIA.</label>
+                <label class="alternative-row"><input type="radio" name="q13" value="C"> PROVAR QUE TODAS AS FAMÍLIAS SÃO IGUAIS.</label>
+            </div>
+        </div>
+
+        <div class="question-wrapper" data-qid="q14" data-qtype="radio">
+            <div class="question-heading">14. SE UMA FAMÍLIA TEM UMA RECEITA QUE PASSA DOS MAIS VELHOS PARA OS MAIS NOVOS, ISSO É UMA:</div>
+            <div class="alternatives-container">
+                <label class="alternative-row"><input type="radio" name="q14" value="A"> TRADIÇÃO FAMILIAR.</label>
+                <label class="alternative-row"><input type="radio" name="q14" value="B"> BRIGA FAMILIAR.</label>
+                <label class="alternative-row"><input type="radio" name="q14" value="C"> PROVA DE MATEMÁTICA.</label>
+            </div>
+        </div>
+
+        <div class="question-wrapper" data-qid="q15" data-qtype="text">
+            <div class="question-heading">15. COMPLETE COM A PALAVRA CORRETA: OS PAIS DOS MEUS PAIS SÃO MEUS __________.</div>
+            <div class="text-input-container">RESPOSTA: <input type="text" name="q15" class="exam-text-input short-input" autocomplete="off"><span class="feedback-text" id="feedback-q15"></span></div>
+        </div>
+
+        <div class="question-wrapper" data-qid="q16" data-qtype="text">
+            <div class="question-heading">16. COMPLETE COM A PALAVRA CORRETA: OS PAIS DOS MEUS AVÓS SÃO MEUS __________.</div>
+            <div class="text-input-container">RESPOSTA: <input type="text" name="q16" class="exam-text-input short-input" autocomplete="off"><span class="feedback-text" id="feedback-q16"></span></div>
+        </div>
+
+        <div class="question-wrapper" data-qid="q17" data-qtype="text">
+            <div class="question-heading">17. COMPLETE: CADA FAMÍLIA TEM SUAS CARACTERÍSTICAS E TODAS DEVEM SER __________.</div>
+            <div class="text-input-container">RESPOSTA: <input type="text" name="q17" class="exam-text-input" autocomplete="off"><span class="feedback-text" id="feedback-q17"></span></div>
+        </div>
+
+        <div class="question-wrapper" data-qid="q18" data-qtype="select">
+            <div class="question-heading">18. LIGUE CADA IDEIA À PALAVRA CORRETA.</div>
+            <div class="match-grid">
+                <div class="match-card">A. PESSOAS DE GERAÇÕES ANTIGAS DA FAMÍLIA.
+                    <select name="q18a" class="match-select"><option value="">ESCOLHA</option><option value="ANTEPASSADOS">ANTEPASSADOS</option><option value="TRADIÇÕES">TRADIÇÕES</option><option value="PARENTES">PARENTES</option></select>
+                </div>
+                <div class="match-card">B. COSTUMES PASSADOS DE UMA GERAÇÃO PARA OUTRA.
+                    <select name="q18b" class="match-select"><option value="">ESCOLHA</option><option value="ANTEPASSADOS">ANTEPASSADOS</option><option value="TRADIÇÕES">TRADIÇÕES</option><option value="PARENTES">PARENTES</option></select>
+                </div>
+                <div class="match-card">C. PESSOAS QUE FAZEM PARTE DA NOSSA FAMÍLIA.
+                    <select name="q18c" class="match-select"><option value="">ESCOLHA</option><option value="ANTEPASSADOS">ANTEPASSADOS</option><option value="TRADIÇÕES">TRADIÇÕES</option><option value="PARENTES">PARENTES</option></select>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-wrapper" data-qid="q19" data-qtype="radio">
+            <div class="question-heading">19. UMA CRIANÇA QUE MORA ALGUNS DIAS COM A MÃE E OUTROS DIAS COM O PAI PODE TER:</div>
+            <div class="alternatives-container">
+                <label class="alternative-row"><input type="radio" name="q19" value="A"> DUAS CASAS.</label>
+                <label class="alternative-row"><input type="radio" name="q19" value="B"> NENHUMA FAMÍLIA.</label>
+                <label class="alternative-row"><input type="radio" name="q19" value="C"> APENAS COLEGAS.</label>
+            </div>
+        </div>
+
+        <div class="question-wrapper" data-qid="q20" data-qtype="radio">
+            <div class="question-heading">20. MARQUE A ALTERNATIVA QUE MOSTRA UMA ATITUDE DE RESPEITO COM A FAMÍLIA.</div>
+            <div class="alternatives-container">
+                <label class="alternative-row"><input type="radio" name="q20" value="A"> ESCUTAR, AJUDAR E TRATAR COM CARINHO.</label>
+                <label class="alternative-row"><input type="radio" name="q20" value="B"> ZOMBAR DE FAMÍLIAS DIFERENTES.</label>
+                <label class="alternative-row"><input type="radio" name="q20" value="C"> NÃO DIVIDIR NENHUMA TAREFA.</label>
+            </div>
+        </div>
+
+        <div class="question-wrapper print-only">
+            <div class="question-heading">QUESTÃO EXTRA PARA FAZER NO PAPEL: DESENHE UMA TRADIÇÃO OU UM MOMENTO ESPECIAL DA SUA FAMÍLIA.</div>
+            <div class="written-lines"><div class="line-answer"></div><div class="line-answer"></div><div class="line-answer"></div><div class="line-answer"></div></div>
+        </div>
+
+        <div class="control-panel">
+            <button type="button" id="btn-submit" class="btn-engine" onclick="processEvaluationEngine()">CORRIGIR AVALIAÇÃO</button>
+            <button type="button" id="btn-reset" class="btn-engine" onclick="resetEvaluationEngine()">REFAZER PROVA</button>
+            <button type="button" class="btn-engine" onclick="window.print()">IMPRIMIR</button>
+        </div>
+    </form>
+</div>
+
+<script>
+const answerKey = {
+    q1:"A", q2:"B", q3:"A", q4:"A", q5:"A",
+    q6:"A", q7:"A", q8:"A", q9:"A", q10:"A",
+    q11:"A", q12:"B", q13:"A", q14:"A",
+    q15:["AVOS","AVO","AVÓS","AVÓ"],
+    q16:["BISAVOS","BISAVÓS"],
+    q17:["RESPEITADAS","RESPEITADOS"],
+    q18:{q18a:"ANTEPASSADOS", q18b:"TRADIÇÕES", q18c:"PARENTES"},
+    q19:"A", q20:"A"
+};
+let timerInterval=null, secondsElapsed=0, examActive=true;
+window.addEventListener("DOMContentLoaded",()=>{ setDate(); startTimerEngine(); loadSavedState(); setupStateListeners(); });
+function setDate(){
+    const d=new Date();
+    const dd=String(d.getDate()).padStart(2,"0");
+    const mm=String(d.getMonth()+1).padStart(2,"0");
+    const yy=d.getFullYear();
+    document.getElementById("current-date").textContent=`${dd}/${mm}/${yy}`;
+}
+function startTimerEngine(){
+    if(timerInterval) clearInterval(timerInterval);
+    timerInterval=setInterval(()=>{
+        if(!examActive) return;
+        secondsElapsed++;
+        const mins=String(Math.floor(secondsElapsed/60)).padStart(2,"0");
+        const secs=String(secondsElapsed%60).padStart(2,"0");
+        document.getElementById("timer-text").textContent=`${mins}:${secs}`;
+    },1000);
+}
+function normalizeString(str){
+    return (str||"").toString().trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ");
+}
+function setupStateListeners(){
+    document.querySelectorAll('input[type="radio"]').forEach(radio=>{
+        radio.addEventListener("change",()=>{ if(examActive) localStorage.setItem(`familias_bastao_${radio.name}`,radio.value); });
+    });
+    document.querySelectorAll('.exam-text-input').forEach(input=>{
+        input.addEventListener("input",()=>{ if(examActive) localStorage.setItem(`familias_bastao_${input.name}`,input.value); });
+    });
+    document.querySelectorAll('.match-select').forEach(sel=>{
+        sel.addEventListener("change",()=>{ if(examActive) localStorage.setItem(`familias_bastao_${sel.name}`,sel.value); });
+    });
+}
+function loadSavedState(){
+    Object.keys(answerKey).forEach(q=>{
+        if(q==="q18") return;
+        const saved=localStorage.getItem(`familias_bastao_${q}`);
+        if(saved){
+            const radio=document.querySelector(`input[name="${q}"][value="${saved}"]`);
+            if(radio) radio.checked=true;
+            const text=document.querySelector(`input[name="${q}"][type="text"]`);
+            if(text) text.value=saved;
+        }
+    });
+    ["q18a","q18b","q18c"].forEach(name=>{
+        const saved=localStorage.getItem(`familias_bastao_${name}`);
+        const sel=document.querySelector(`select[name="${name}"]`);
+        if(saved && sel) sel.value=saved;
+    });
+}
+function processEvaluationEngine(){
+    examActive=false;
+    clearInterval(timerInterval);
+    let rawScore=0;
+    const totalItems=20;
+    const form=document.getElementById("form-exam-engine");
+    Object.keys(answerKey).forEach(q=>{
+        const wrapper=document.querySelector(`[data-qid="${q}"]`);
+        if(!wrapper) return;
+        const type=wrapper.getAttribute("data-qtype");
+        if(type==="radio"){
+            const selected=form.elements[q] ? form.elements[q].value : "";
+            wrapper.querySelectorAll(".alternative-row").forEach(row=>{
+                const input=row.querySelector("input"); input.disabled=true;
+                if(input.value===answerKey[q]) row.classList.add("state-correct");
+                else if(selected===input.value) row.classList.add("state-wrong");
+            });
+            if(selected===answerKey[q]) rawScore++;
+        }
+        if(type==="text"){
+            const input=wrapper.querySelector(".exam-text-input"); input.disabled=true;
+            const user=normalizeString(input.value);
+            const accepted=answerKey[q].map(x=>normalizeString(x));
+            const feedback=document.getElementById(`feedback-${q}`);
+            if(accepted.includes(user)){
+                input.classList.add("input-correct"); feedback.textContent="CORRETO"; feedback.style.color="#176b35"; rawScore++;
+            }else{
+                input.classList.add("input-wrong"); feedback.textContent=`INCORRETO. GABARITO: ${answerKey[q][0]}`; feedback.style.color="#a2201a";
+            }
+        }
+        if(type==="select"){
+            const expected=answerKey[q];
+            let allCorrect=true;
+            Object.keys(expected).forEach(name=>{
+                const sel=wrapper.querySelector(`select[name="${name}"]`);
+                sel.disabled=true;
+                if(sel.value===expected[name]){ sel.classList.add("input-correct"); }
+                else{ sel.classList.add("input-wrong"); allCorrect=false; }
+            });
+            if(allCorrect) rawScore++;
+        }
+    });
+    const finalGrade=((rawScore/totalItems)*10).toFixed(1);
+    document.getElementById("grade-slot").textContent=`${finalGrade} / 10.0`;
+    document.getElementById("status-text").textContent="CONCLUÍDA";
+    document.getElementById("metric-score").textContent=rawScore;
+    document.getElementById("metric-total").textContent=totalItems;
+    document.getElementById("metric-grade").textContent=finalGrade;
+    const feedback=document.getElementById("metric-feedback");
+    if(rawScore===totalItems) feedback.textContent="EXCELENTE. CONTEÚDO MUITO BEM FIXADO.";
+    else if(rawScore>=16) feedback.textContent="MUITO BOM. REVISE APENAS AS QUESTÕES EM VERMELHO.";
+    else if(rawScore>=12) feedback.textContent="BOM TREINO. VALE RELER OS LEMBRETES E REFAZER.";
+    else feedback.textContent="É MELHOR REVISAR COM CALMA E FAZER NOVAMENTE.";
+    document.getElementById("dashboard-result").style.display="block";
+    document.getElementById("btn-submit").style.display="none";
+    document.getElementById("btn-reset").style.display="inline-block";
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+function resetEvaluationEngine(){
+    Object.keys(answerKey).forEach(q=>localStorage.removeItem(`familias_bastao_${q}`));
+    ["q18a","q18b","q18c"].forEach(name=>localStorage.removeItem(`familias_bastao_${name}`));
+    examActive=true; secondsElapsed=0;
+    document.getElementById("timer-text").textContent="00:00";
+    document.getElementById("status-text").textContent="EM ANDAMENTO";
+    document.getElementById("grade-slot").textContent="_________";
+    document.getElementById("dashboard-result").style.display="none";
+    document.getElementById("form-exam-engine").reset();
+    document.querySelectorAll(".alternative-row").forEach(row=>{ row.classList.remove("state-correct","state-wrong"); const input=row.querySelector("input"); if(input) input.disabled=false; });
+    document.querySelectorAll(".exam-text-input").forEach(input=>{ input.classList.remove("input-correct","input-wrong"); input.disabled=false; });
+    document.querySelectorAll(".match-select").forEach(sel=>{ sel.classList.remove("input-correct","input-wrong"); sel.disabled=false; });
+    document.querySelectorAll(".feedback-text").forEach(span=>{ span.textContent=""; });
+    document.getElementById("btn-submit").style.display="inline-block";
+    document.getElementById("btn-reset").style.display="none";
+    startTimerEngine();
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
